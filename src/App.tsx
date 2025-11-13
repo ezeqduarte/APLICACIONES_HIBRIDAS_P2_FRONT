@@ -1,10 +1,11 @@
 import './App.css'
+import AppRouter from './router/AppRouter'
 
 function App() {
   return (
     <>
       <div>
-        <h1>Vite + React</h1>
+        <AppRouter />;
       </div>
     </>
   )
