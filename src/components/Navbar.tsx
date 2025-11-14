@@ -5,7 +5,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav className="bg-zinc-900 text-zinc-100 p-4 flex justify-between items-center">
+    <nav className="bg-zinc-950 text-zinc-100 p-4 flex justify-between items-center">
       <Link to="/" className="font-bold text-xl">
         BloguiGamer
       </Link>

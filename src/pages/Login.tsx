@@ -51,7 +51,7 @@ export default function Login() {
         </h2>
 
         {error && (
-          <p className="text-red-500 text-sm text-center mb-4">{error}</p>
+          <p className="text-red-400 text-sm text-center mb-4">{error}</p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -91,7 +91,7 @@ export default function Login() {
           ¿No tenés cuenta?{" "}
           <Link
             to="/register"
-            className="text-red-500 hover:text-red-400 font-medium"
+            className="text-red-400 hover:text-red-400 font-medium"
           >
             Registrate acá
           </Link>

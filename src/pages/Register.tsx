@@ -51,7 +51,7 @@ export default function Register() {
           Crear Cuenta
         </h2>
 
-        {error && <p className="text-red-500 text-sm text-center mb-4">{error}</p>}
+        {error && <p className="text-red-400 text-sm text-center mb-4">{error}</p>}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
@@ -97,7 +97,7 @@ export default function Register() {
 
         <p className="text-zinc-400 text-sm text-center mt-5">
           ¿Ya tenés cuenta?{" "}
-          <Link to="/login" className="text-red-500 hover:text-red-400 font-medium">
+          <Link to="/login" className="text-red-400 hover:text-red-400 font-medium">
             Iniciá sesión acá
           </Link>
         </p>

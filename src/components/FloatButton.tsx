@@ -16,7 +16,7 @@ export default function FloatButton({ label = "Home", to = "/" }) {
         shadow-lg
         border
         border-zinc-700
-        hover:border-red-500
+        hover:border-red-400
         hover:text-red-400
         transition
         font-medium

@@ -13,35 +13,43 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-100 px-6 py-10">
-      <div className="max-w-4xl mx-auto">
-
+    <div className="px-6 py-8 min-h-screen bg-zinc-900 text-zinc-100">
+      <div className="flex items-center justify-between mb-6">
         {user && (
-          <h2 className="text-3xl mb-6 font-semibold">
-            Hola <span className="text-red-500">{user.username}</span> 👋
+          <h2 className="text-3xl font-semibold">
+            Hola <span className="text-red-400">{user.username}</span>, bienvenido al mejor blog de juegos!
           </h2>
         )}
 
         {user && (
-          <div className="mb-6">
-            <Link
-              to="/crear"
-              className="bg-red-600 px-4 py-2 rounded hover:bg-red-700 transition"
-            >
-              Crear nuevo post
-            </Link>
-          </div>
+          <Link
+            to="/post/create"
+            className="bg-red-600 px-4 py-2 rounded text-zinc-100 hover:bg-red-700 transition"
+          >
+            Crear nuevo post
+          </Link>
         )}
-
-        <div className="space-y-6">
-          {posts.length === 0 ? (
-            <p className="text-zinc-400">No hay posts aún 😢</p>
-          ) : (
-            posts.map((post) => <PostCard key={post._id} post={post} />)
-          )}
-        </div>
-
       </div>
+
+      {posts.length === 0 ? (
+        <p className="text-zinc-400">No hay posts aún</p>
+      ) : (
+        <div
+          className="
+            grid
+            grid-cols-1
+            gap-6
+            sm:grid-cols-2
+            md:grid-cols-3
+            lg:grid-cols-4
+            xl:grid-cols-5
+          "
+        >
+          {posts.map((post) => (
+            <PostCard key={post._id} post={post} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
