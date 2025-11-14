@@ -5,6 +5,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PostDetail from "../pages/PostDetail";
 import MainLayout from "../layouts/MainLayout";
+import RedirectIfAuth from "./RedirectIfAuth";
 
 export default function AppRouter() {
   return (
@@ -15,8 +16,23 @@ export default function AppRouter() {
           <Route path="/post/:id" element={<PostDetail />} />
         </Route>
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={
+            <RedirectIfAuth>
+              <Login />
+            </RedirectIfAuth>
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            <RedirectIfAuth>
+              <Register />
+            </RedirectIfAuth>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

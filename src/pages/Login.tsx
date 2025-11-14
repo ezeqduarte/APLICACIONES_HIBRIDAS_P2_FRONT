@@ -1,20 +1,39 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import FloatButton from "../components/FloatButton";
+import { useAuth } from "../context/AuthContext";
+import { loginRequest } from "../services/auth";
 
 export default function Login() {
+  const { saveSession } = useAuth();
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
 
-  function handleChange(e) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log("Login data:", form); // después lo conectamos con API
+    setError("");
+
+    try {
+      const res = await loginRequest(form.email, form.password);
+
+      if (res.token && res.user) {
+        saveSession(res.token, res.user);
+        window.location.href = "/";
+      } else {
+        setError(res.message || "Credenciales incorrectas");
+      }
+
+    } catch (err) {
+      console.error("Error en login:", err);
+      setError("Hubo un problema al conectar con el servidor.");
+    }
   }
 
   return (
@@ -30,6 +49,10 @@ export default function Login() {
         <h2 className="text-3xl font-bold text-zinc-100 mb-6 text-center">
           Iniciar Sesión
         </h2>
+
+        {error && (
+          <p className="text-red-500 text-sm text-center mb-4">{error}</p>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
