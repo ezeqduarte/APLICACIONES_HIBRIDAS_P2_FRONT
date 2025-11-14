@@ -63,7 +63,7 @@ export default function PostDetail() {
         {isOwner && (
           <div className="flex gap-4 mb-8">
             <Link
-              to={`/editar/${post._id}`}
+              to={`/post/edit/${post._id}`}
               className="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded text-sm"
             >
               Editar

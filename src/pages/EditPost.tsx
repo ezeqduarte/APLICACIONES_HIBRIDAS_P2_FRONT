@@ -54,12 +54,11 @@ export default function EditPost() {
   }
 
   return (
-    <div className="px-6 py-10 bg-zinc-900 min-h-screen text-zinc-100">
+    <div className="px-6 py-10 bg-zinc-900  text-zinc-100">
       <h1 className="text-3xl font-bold text-red-400 mb-8">Editar Post</h1>
-
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
-      <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
+      <form onSubmit={handleSubmit} className="space-y-6 ">
 
         <div>
           <label className="text-sm">Título</label>

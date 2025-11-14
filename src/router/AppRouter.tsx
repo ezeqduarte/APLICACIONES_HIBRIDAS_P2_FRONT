@@ -25,7 +25,6 @@ export default function AppRouter() {
               </ProtectedRoute>
             }
           />
-        </Route>
         <Route
           path="/post/edit/:id"
           element={
@@ -34,6 +33,7 @@ export default function AppRouter() {
             </ProtectedRoute>
           }
         />
+        </Route>
 
         <Route
           path="/login"
