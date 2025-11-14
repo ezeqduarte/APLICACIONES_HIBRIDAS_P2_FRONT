@@ -6,6 +6,8 @@ import Register from "../pages/Register";
 import PostDetail from "../pages/PostDetail";
 import MainLayout from "../layouts/MainLayout";
 import RedirectIfAuth from "./RedirectIfAuth";
+import ProtectedRoute from "./ProtectedRoute";
+import CreatePost from "../pages/CreatePost";
 
 export default function AppRouter() {
   return (
@@ -14,6 +16,14 @@ export default function AppRouter() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/post/:id" element={<PostDetail />} />
+          <Route
+            path="/post/create"
+            element={
+              <ProtectedRoute>
+                <CreatePost />
+              </ProtectedRoute>
+            }
+          />
         </Route>
 
         <Route

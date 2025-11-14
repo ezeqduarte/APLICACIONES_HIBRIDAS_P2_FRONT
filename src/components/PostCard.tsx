@@ -5,8 +5,8 @@ export default function PostCard({ post }: { post: any }) {
     <Link
       to={`/post/${post._id}`}
     >
-      <div className="bg-zinc-800 border border-zinc-700 cursor-pointer cursor p-5 rounded-lg shadow hover:shadow-red-600/20 transition-shadow">
-        <h3 className="text-xl text-red-400 font-semibold mb-2">
+      <div className="bg-zinc-800 border border-zinc-700 cursor-pointer cursor p-5 h-full rounded-lg shadow hover:shadow-red-600/20 transition-shadow">
+        <h3 className="text-xl text-red-400 font-semibold mb-2 line-clamp-2">
           {post.title}
         </h3>
 
@@ -20,12 +20,11 @@ export default function PostCard({ post }: { post: any }) {
           ({post.createdBy.email})
         </div>
 
-        <Link
-          to={`/post/${post._id}`}
+        <span
           className="text-red-400 hover:text-red-400 font-medium"
         >
           Leer más →
-        </Link>
+        </span>
       </div>
     </Link>
   );
