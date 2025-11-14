@@ -8,6 +8,7 @@ import MainLayout from "../layouts/MainLayout";
 import RedirectIfAuth from "./RedirectIfAuth";
 import ProtectedRoute from "./ProtectedRoute";
 import CreatePost from "../pages/CreatePost";
+import EditPost from "../pages/EditPost";
 
 export default function AppRouter() {
   return (
@@ -25,6 +26,14 @@ export default function AppRouter() {
             }
           />
         </Route>
+        <Route
+          path="/post/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditPost />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/login"

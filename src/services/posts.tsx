@@ -1,39 +1,82 @@
 const API = `${import.meta.env.VITE_API_URL}/posts`;
 
-/**
- * Obtener todos los posts
- */
 export async function getPostsRequest() {
-  const res = await fetch(API);
-  if (!res.ok) throw new Error("Error al obtener posts");
-  return res.json();
+  try {
+    const res = await fetch(API);
+    return await res.json();
+  } catch (error) {
+    console.error("Error al obtener posts:", error);
+    throw error;
+  }
 }
 
-/**
- * Obtener un post por ID
- */
 export async function getPostByIdRequest(id: string) {
-  const res = await fetch(`${API}/${id}`);
-  if (!res.ok) throw new Error("Error al obtener el post");
-  return res.json();
+  try {
+    const res = await fetch(`${API}/${id}`);
+    return await res.json();
+  } catch (error) {
+    console.error("Error al obtener post:", error);
+    throw error;
+  }
 }
 
-/**
- * Crear un post (requiere token)
- */
 export async function createPostRequest(
   token: string,
   title: string,
   content: string
 ) {
-  const res = await fetch(API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({ title, content }),
-  });
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ title, content }),
+    });
 
-  return res.json();
+    return await res.json();
+  } catch (error) {
+    console.error("Error al crear post:", error);
+    throw error;
+  }
+}
+
+export async function updatePostRequest(
+  id: string,
+  token: string,
+  title: string,
+  content: string
+) {
+  try {
+    const res = await fetch(`${API}/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ title, content }),
+    });
+
+    return await res.json();
+  } catch (error) {
+    console.error("Error al actualizar post:", error);
+    throw error;
+  }
+}
+
+export async function deletePostRequest(id: string, token: string) {
+  try {
+    const res = await fetch(`${API}/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return await res.json();
+  } catch (error) {
+    console.error("Error al eliminar post:", error);
+    throw error;
+  }
 }
