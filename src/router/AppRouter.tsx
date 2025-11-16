@@ -9,6 +9,8 @@ import RedirectIfAuth from "./RedirectIfAuth";
 import ProtectedRoute from "./ProtectedRoute";
 import CreatePost from "../pages/CreatePost";
 import EditPost from "../pages/EditPost";
+import UserProfile from "../pages/UserProfile";
+import MyProfile from "../pages/MyProfile";
 
 export default function AppRouter() {
   return (
@@ -25,14 +27,23 @@ export default function AppRouter() {
               </ProtectedRoute>
             }
           />
-        <Route
-          path="/post/edit/:id"
-          element={
-            <ProtectedRoute>
-              <EditPost />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/post/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditPost />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/users/:id" element={<UserProfile />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <MyProfile />
+              </ProtectedRoute>
+            }
+          />
         </Route>
 
         <Route

@@ -35,12 +35,19 @@ export default function PostCard({
       </p>
 
       <div className="text-sm text-zinc-500 mb-3">
-        Publicado por <span className="text-zinc-100">{post.createdBy.username}</span>
+        Publicado por{" "}
+        <Link
+          to={`/users/${post.createdBy._id}`}
+          className="text-gray-200 hover:text-white font-medium"
+          onClick={(e) => e.stopPropagation()} 
+        >
+          {post.createdBy.username}.
+        </Link>
       </div>
 
       <div className="flex justify-between items-center">
         <Link to={`/post/${post._id}`}
-          className="text-red-400 hover:text-red-300">
+          className="text-gray-200 hover:text-white font-medium">
           Ver más →
         </Link>
         {isOwner && (

@@ -1,3 +1,4 @@
+import { ArrowLeftStartOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/solid";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 
@@ -12,14 +13,16 @@ export default function Navbar() {
 
       {user ? (
         <div className="flex items-center gap-4">
-          <span className="text-red-400 font-semibold">
-            Hola {user.username} 👋
-          </span>
+          <Link to="/profile"  className="flex gap-2 bg-gray-600 px-3 py-1 rounded hover:bg-gray-500">
+            Perfil
+            <UserCircleIcon className="w-6 h-6"></UserCircleIcon>
+          </Link>
           <button
             onClick={logout}
-            className="bg-red-600 px-3 py-1 rounded hover:bg-red-700"
+            className="flex gap-2 cursor cursor-pointer bg-red-600 px-3 py-1 rounded hover:bg-red-400"
           >
             Salir
+            <ArrowLeftStartOnRectangleIcon className="rotate-180 w-6 h-6"></ArrowLeftStartOnRectangleIcon>
           </button>
         </div>
       ) : (

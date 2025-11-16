@@ -12,6 +12,7 @@ interface AuthContextType {
   loading: boolean;
   saveSession: (token: string, user: User) => void;
   logout: () => void;
+  setUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -53,7 +54,7 @@ export const AuthProvider = ({ children }: Props) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, saveSession, logout }}
+      value={{ user, token, loading, saveSession, logout, setUser }}
     >
       {children}
     </AuthContext.Provider>

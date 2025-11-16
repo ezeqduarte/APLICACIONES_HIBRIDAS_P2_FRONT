@@ -45,7 +45,7 @@ export default function Home() {
       <div className="flex justify-between items-center mb-6">
         {user && (
           <h2 className="text-3xl font-semibold">
-            Hola <span className="text-red-400">{user.username}</span> 👋
+            Hola <span className="text-red-400">{user.username}</span>, bienvenido! 👋
           </h2>
         )}
 

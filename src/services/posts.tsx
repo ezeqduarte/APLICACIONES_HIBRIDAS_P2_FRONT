@@ -80,3 +80,13 @@ export async function deletePostRequest(id: string, token: string) {
     throw error;
   }
 }
+
+export async function getPostsByUserRequest(id: string) {
+  try {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/posts/user/${id}`);
+    return await res.json();
+  } catch (error) {
+    console.error("Error al cargar posts:", error);
+    throw error;
+  }
+}
