@@ -53,7 +53,7 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-100 px-6 py-10">
+    <div className=" bg-zinc-900 text-zinc-100 px-6 py-10">
       <div className="max-w-2xl mx-auto">
 
         <h1 className="text-3xl font-bold text-red-400 mb-8">

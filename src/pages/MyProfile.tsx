@@ -42,7 +42,7 @@ export default function MyProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-100 p-10">
+    <div className=" bg-zinc-900 text-zinc-100 p-10">
       <div className="max-w-lg mx-auto bg-zinc-800 p-6 rounded border border-zinc-700">
 
         <h1 className="text-3xl font-bold text-red-400 mb-6">

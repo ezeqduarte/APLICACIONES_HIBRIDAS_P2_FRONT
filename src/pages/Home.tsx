@@ -40,7 +40,7 @@ export default function Home() {
   }
 
   return (
-    <div className="px-6 py-10 bg-zinc-900 min-h-screen text-zinc-100">
+    <div className="px-6 py-10 bg-zinc-900 text-zinc-100">
 
       <div className="flex justify-between items-center mb-6">
         {user && (

@@ -91,7 +91,7 @@ export default function PostDetail() {
   const isOwner = user?.id === post.createdBy._id;
 
   return (
-    <div className="px-6 py-10 min-h-screen bg-zinc-900 text-zinc-100">
+    <div className="px-6 py-10  bg-zinc-900 text-zinc-100">
       <div className="max-w-3xl mx-auto">
 
         <h1 className="text-4xl font-bold text-red-400 mb-3">
