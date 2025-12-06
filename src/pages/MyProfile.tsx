@@ -6,7 +6,7 @@ import {
 } from "../services/user";
 
 export default function MyProfile() {
-  const { token, user, setUser } = useAuth();
+  const { token, setUser } = useAuth();
 
   const [form, setForm] = useState({
     username: "",

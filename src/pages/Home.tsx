@@ -30,7 +30,7 @@ export default function Home() {
       const res = await deletePostRequest(id, token);
 
       if (res.message === "Post eliminado") {
-        setPosts((old) => old.filter((p) => p._id !== id));
+        setPosts((old) => old.filter((p: any) => p._id !== id));
       } else {
         alert("No se pudo eliminar el post");
       }
@@ -71,7 +71,7 @@ export default function Home() {
           gap-6
         "
       >
-        {posts.map((post) => (
+        {posts.map((post: any) => (
           <PostCard key={post._id} post={post} onDelete={handleDelete} />
         ))}
       </div>
